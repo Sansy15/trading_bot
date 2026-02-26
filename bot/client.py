@@ -6,7 +6,6 @@ from .logging_config import setup_logger
 load_dotenv()
 logger = setup_logger()
 
-
 class BinanceFuturesClient:
     def __init__(self):
         try:
@@ -15,7 +14,7 @@ class BinanceFuturesClient:
                 os.getenv("BINANCE_API_SECRET"),
             )
 
-            # Correct Futures Testnet URL
+            # Correct Futures Testnet Endpoint
             self.client.FUTURES_URL = "https://testnet.binancefuture.com/fapi"
 
             logger.info("Binance Futures Testnet Client initialized.")

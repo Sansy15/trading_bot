@@ -2,53 +2,62 @@
 
 ## Overview
 
-This is a simplified trading bot built in Python that places MARKET and LIMIT orders on Binance Futures Testnet (USDT-M).
+This project implements a simplified trading bot for Binance Futures Testnet (USDT-M) using Python.
 
-The application features:
+The application supports:
 
-- Structured and modular architecture
-- CLI-based user input
-- Input validation
-- Logging of API requests and responses
+- MARKET orders
+- LIMIT orders
+- STOP (Stop-Market) orders
+- BUY and SELL sides
+- CLI-based input validation
+- Structured logging
 - Exception handling
-- Separation of client, validation, and order logic
+- Clean modular architecture
 
 ---
 
-## Project Structure
-trading_bot/
-│
-├── bot/
-│ ├── init.py
-│ ├── client.py
-│ ├── orders.py
-│ ├── validators.py
-│ ├── logging_config.py
-│ └── cli.py
-│
-├── logs/
-├── .env (not committed)
-├── README.md
-├── requirements.txt
-└── .gitignore
+## Architecture
 
+The application follows separation of concerns:
+
+- `client.py` → Binance API client wrapper
+- `orders.py` → Order placement logic
+- `validators.py` → Input validation
+- `logging_config.py` → Logging configuration
+- `cli.py` → CLI entry point
 
 ---
 
 ## Setup Instructions
 
 ### 1. Clone Repository
-git clone <https://github.com/Sansy15/trading_bot.git>
+
+
+git clone <repo-url>
 cd trading_bot
 
+
 ### 2. Create Virtual Environment
+
+
 python -m venv venv
 
 
 Activate:
-Windows: venv\Scripts\activate
+
+Windows:
+
+venv\Scripts\activate
+
+
+Mac/Linux:
+
+source venv/bin/activate
+
 
 ### 3. Install Dependencies
+
 
 pip install -r requirements.txt
 
@@ -63,51 +72,52 @@ pip install -r requirements.txt
 2. Create API keys under API Management.
 
 3. Create a `.env` file in the root directory:
+
+
 BINANCE_API_KEY=your_testnet_api_key
 BINANCE_API_SECRET=your_testnet_secret_key
 
 
 ---
 
-## Usage
+## Usage Examples
 
 ### MARKET Order
+
+
 python -m bot.cli --symbol BTCUSDT --side BUY --type MARKET --quantity 0.002
 
+
 ### LIMIT Order
+
+
 python -m bot.cli --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.002 --price 70000
+
+
+### STOP Order
+
+
+python -m bot.cli --symbol BTCUSDT --side SELL --type STOP --quantity 0.002 --stop-price 59000
+
 
 ---
 
 ## Output
 
-The CLI prints:
+The CLI displays:
 
 - Order request summary
 - Order ID
 - Status
 - Executed Quantity
 - Average Price
-- Success/Failure message
+- Success / failure message
 
 Logs are written to:
+
+
 logs/trading_bot.log
 
-
----
-
-## Assumptions
-
-- Only USDT-M Futures are supported.
-- Minimum notional rules are enforced by Binance.
-- Testnet environment only.
-- Quantity precision validation is delegated to Binance API.
-
----
-
-## Logging
-
-All API requests, responses, and errors are logged to a file using Python's logging module.
 
 ---
 
@@ -119,6 +129,15 @@ The application handles:
 - Binance API errors
 - Network failures
 - Unexpected exceptions
+
+---
+
+## Assumptions
+
+- USDT-M Futures only
+- Testnet environment only
+- Minimum notional enforced by Binance
+- Quantity precision delegated to exchange
 
 ---
 
